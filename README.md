@@ -16,7 +16,7 @@ This is the second noir project, made from the photo `images/potrait2.jpg`.
 - **Vivid colours:** the same hues as the photo, but richer and brighter.
 - **Detail boost:** local contrast makes the eyes, nose, lips, earrings and fabric folds pick distinct characters.
 - **Face-first brightness:** the character scale is set from the face, so the face gets the full range and the most detail.
-- **Close-up framing:** head and shoulders fill the screen, with the face in focus.
+- **Full photo:** the whole picture is shown, centred on black (switchable to a close-up with `fit`/`closeUp`).
 - **Ghost background:** a faint grey `. -` texture of the original city mural, like the reference's subtle backdrop.
 
 **Everything from the original project**
@@ -242,6 +242,11 @@ Everything in a **public** GitHub repository, including `potrait2.jpg`, `portrai
 | The blink appears beside the eyes | Run `?calibrate` again and paste the new `eyes` settings. |
 
 ## Changelog
+
+**1.1**
+- Shows the **full photo** (nothing cropped): `fit: 'contain'`, `closeUp: 0`. The picture is as large as the screen allows, centred on the black page, and its faint background fades out at the edges.
+- For a screen-filling close-up instead, set `fit: 'cover'` and `closeUp: 7` in `script.js`.
+- Files to replace: `script.js`, `README.md`.
 
 **Noir ASCII Portrait 2 — 1.0**
 - Same noir engine and look as the first noir project (version 1.3), made for `images/potrait2.jpg`.

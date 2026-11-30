@@ -62,12 +62,12 @@
     //               match the screen shape, always keeping the face in view.
     //   'contain' – shows the entire photo, centred, with a small margin.
     // Either way the photo is only trimmed, never stretched or squashed.
-    fit: 'cover',
+    fit: 'contain',        // the FULL photo is shown (nothing cropped); 'cover' fills the screen instead
     focusY: 0.34,          // 'cover': where the eyes sit vertically (0 = top, 1 = bottom)
     // Close-up framing like the reference: how much of the photo's height is
     // shown, in multiples of the distance between the eyes (smaller = closer).
     // Set to 0 to show the whole photo.
-    closeUp: 7,
+    closeUp: 0,            // 0 = whole photo (used with 'cover'; e.g. 7 for a face close-up)
     // Optional: use only part of the photo, as fractions { x, y, w, h }.
     crop: null,
 
@@ -411,7 +411,7 @@
       // Whole photo, centred with a small margin.
       state.crop = { ...state.region };
       const aspect = state.crop.w / state.crop.h;
-      w = Math.min(vw * 0.96, vh * 0.92 * aspect);
+      w = Math.min(vw, vh * aspect); // as large as the screen allows (black page around it)
       h = w / aspect;
     } else {
       // Fill the screen; trim the photo to the screen's shape around the face.
@@ -712,7 +712,11 @@
           chars[i] = G0.chars[Math.min(G0.chars.length - 1, Math.round(gl * (G0.chars.length - 1) + 0.2))];
           const grey = 70 + 120 * gl;
           rgb[i * 3] = grey; rgb[i * 3 + 1] = grey; rgb[i * 3 + 2] = grey * 1.03;
-          alpha[i] = G0.opacity * (0.35 + 0.65 * gl) * (1 - subj[i] * 2 * 0.5) + subj[i];
+          // Fade the ghost out toward the picture's edges, so it melts into the black page.
+          const ex = Math.min(col + 0.5, cols - col - 0.5) / cols;
+          const ey = Math.min(row + 0.5, rows - row - 0.5) / rows;
+          const edgeFade = smoothstep(0, 0.12, Math.min(ex, ey));
+          alpha[i] = G0.opacity * (0.35 + 0.65 * gl) * edgeFade * (1 - subj[i] * 2 * 0.5) + subj[i];
           rampIdx[i] = 1;
         }
       }
